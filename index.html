@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMove | Hidratación Consciente. Diseño Eterno.</title>
+    
+    <meta name="description" content="La botella térmica definitiva. Ingeniería de precisión, acero quirúrgico y un compromiso innegociable con el planeta.">
+    <link rel="canonical" href="https://ecomove.eco">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --canvas: #faf9f6;
+            --ink: #121212;
+            --forest: #1b4332;
+            --accent: #c2956e;
+            --soft-gray: #e5e5e1;
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--canvas);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 { font-family: 'Outfit', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(250, 249, 246, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            z-index: 2000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            padding: 0 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: var(--ink);
+            letter-spacing: 1px;
+            z-index: 3000;
+        }
+
+        /* Burger Menu */
+        .burger {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            z-index: 3000;
+            padding: 10px;
+        }
+
+        .burger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--ink);
+            transition: var(--transition);
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--canvas);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            transition: var(--transition);
+            z-index: 2500;
+        }
+
+        .nav-overlay.active {
+            right: 0;
+        }
+
+        .nav-overlay a {
+            text-decoration: none;
+            color: var(--ink);
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .burger.open span:nth-child(2) { opacity: 0; }
+        .burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        #hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: var(--ink);
+            color: var(--canvas);
+        }
+
+        .hero-img-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 10%;
+            max-width: 900px;
+        }
+
+        .hero-content span {
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.8rem, 10vw, 5.5rem);
+            line-height: 1;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--canvas);
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 100px;
+            transition: var(--transition);
+        }
+
+        section { padding: 120px 5%; max-width: 1400px; margin: 0 auto; }
+        .section-label { color: var(--accent); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; display: block; text-align: center; margin-bottom: 1rem; }
+        h2 { font-size: clamp(2rem, 5vw, 3.5rem); text-align: center; margin-bottom: 5rem; }
+
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; }
+        .feature-card { text-align: center; padding: 2rem; }
+        .feature-card img { width: 100%; height: 400px; object-fit: cover; border-radius: 4px; margin-bottom: 2rem; background: var(--soft-gray); }
+
+        .split-section { display: grid; grid-template-columns: 1fr; align-items: center; gap: 5rem; }
+        @media (min-width: 1024px) { .split-section { grid-template-columns: 1fr 1fr; } }
+        .split-image img { width: 100%; height: 600px; object-fit: cover; border-radius: 4px; }
+
+        .quote-box { text-align: center; padding: 100px 10%; background: var(--soft-gray); border-radius: 4px; }
+        blockquote { font-size: clamp(1.5rem, 4vw, 2.5rem); font-style: italic; margin-bottom: 2rem; }
+
+        #final-cta { background: var(--forest); color: var(--canvas); text-align: center; padding: 150px 5%; border-radius: 4px; }
+        #final-cta .btn { background: var(--accent); color: var(--canvas); }
+
+        footer { background: var(--ink); color: var(--canvas); padding: 80px 5% 40px; }
+        .footer-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4rem; margin-bottom: 80px; }
+        .footer-col h4 { margin-bottom: 1.5rem; font-size: 0.9rem; letter-spacing: 1px; color: var(--accent); }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.8rem; }
+        .footer-col a { color: var(--canvas); text-decoration: none; opacity: 0.5; transition: 0.3s; font-size: 0.85rem; }
+        .footer-col a:hover { opacity: 1; }
+
+        [data-reveal] { opacity: 0; transform: translateY(30px); transition: 1s cubic-bezier(0.23, 1, 0.32, 1); }
+        [data-reveal].visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <header role="banner">
+        <nav aria-label="Main Navigation">
+            <a href="#" class="logo">ECOMOVE</a>
+            <div class="burger" id="burgerMenu">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="nav-overlay" id="navOverlay">
+                <a href="#productos">Colección</a>
+                <a href="#mision">Nuestra Tierra</a>
+                <a href="#tecnologia">Ingeniería</a>
+                <a href="#comprar">Tienda</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <img src="https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80" class="hero-img-bg" alt="EcoMove Nature Background">
+            <div class="hero-content">
+                <span>Colección 2026</span>
+                <h1>Menos residuo.<br>Más aventura.</h1>
+                <p>La botella térmica de alto rendimiento creada para durar generaciones. Porque el lujo real es no volver a comprar otra.</p>
+                <div style="margin-top: 3rem;">
+                    <a href="#productos" class="btn">Explorar Colección</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="productos">
+            <span class="section-label">Excelencia en Acero</span>
+            <h2>Diseño honesto para un mundo complejo.</h2>
+            
+            <div class="features-grid">
+                <article class="feature-card" data-reveal>
+                    <img src="https://i.pinimg.com/1200x/58/d3/20/58d320f88e601a2c6a767ecb3c4cfb31.jpg" alt="24h de Aislamiento">
+                    <h3>24h de Aislamiento</h3>
+                    <p>Tecnología de doble pared al vacío. Mantiene el frío incluso bajo el sol del desierto.</p>
+                </article>
+                <article class="feature-card" data-reveal id="tecnologia">
+                    <img src="https://images.unsplash.com/photo-1589365278144-c9e705f843ba?auto=format&fit=crop&w=800&q=80" alt="Acero 18/8 Pro">
+                    <h3>Acero 18/8 Pro</h3>
+                    <p>Material quirúrgico que garantiza pureza total. Sin BPA, sin olores, sin excusas.</p>
+                </article>
+                <article class="feature-card" data-reveal>
+                    <img src="https://i.pinimg.com/736x/db/4a/b6/db4ab63562935d201384cb8141e20620.jpg" alt="Garantía Vitalicia">
+                    <h3>Garantía Vitalicia</h3>
+                    <p>Si falla, la reparamos. Nuestro compromiso con el planeta empieza por no fabricar basura.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="mision" class="split-section">
+            <div class="split-image" data-reveal>
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80" alt="Bosque Sostenible">
+            </div>
+            <div class="split-content" data-reveal>
+                <span class="section-label" style="text-align: left;">1% For the Planet</span>
+                <h2>No somos una empresa. Somos un movimiento.</h2>
+                <p>Por cada EcoMove que llega a tus manos, financiamos la recuperación de ecosistemas marinos y la reforestación de bosques nativos.</p>
+                <p>Creemos en un capitalismo consciente donde el beneficio nunca esté por encima de la biodiversidad.</p>
+                <a href="#" class="btn" style="background: var(--ink); color: var(--canvas); margin-top: 1rem;">Nuestra Misión</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="quote-box" data-reveal>
+                <blockquote>"La simplicidad es la máxima sofisticación. EcoMove es, sencillamente, la mejor botella que he tenido."</blockquote>
+                <cite style="opacity: 0.6; font-size: 0.9rem; font-weight: 600;">— AD Architectural Digest</cite>
+            </div>
+        </section>
+
+        <section id="comprar">
+            <div id="final-cta" data-reveal>
+                <h2 style="color: var(--canvas); margin-bottom: 2rem;">¿Listo para dejar el plástico atrás?</h2>
+                <a href="#" class="btn">Comprar Ahora — 39€</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-top">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: var(--canvas);">ECOMOVE</a>
+                <p style="margin-top: 1.5rem; opacity: 0.5; font-size: 0.85rem;">Hidratación de alto rendimiento.</p>
+            </div>
+            <div class="footer-col">
+                <h4>PRODUCTOS</h4>
+                <ul>
+                    <li><a href="#">Signature Series</a></li>
+                    <li><a href="#">Travel Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>COMPAÑÍA</h4>
+                <ul>
+                    <li><a href="#">Nuestra Historia</a></li>
+                    <li><a href="#">Prensa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>AYUDA</h4>
+                <ul>
+                    <li><a href="#">Envíos</a></li>
+                    <li><a href="#">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EcoMove International S.L.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica del Panel Hamburguesa
+        const burger = document.getElementById('burgerMenu');
+        const overlay = document.getElementById('navOverlay');
+        const navLinks = document.querySelectorAll('.nav-overlay a');
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('open');
+            overlay.classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                burger.classList.remove('open');
+                overlay.classList.remove('active');
+            });
+        });
+
+        // Animación Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
